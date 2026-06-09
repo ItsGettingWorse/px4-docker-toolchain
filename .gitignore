@@ -1,0 +1,10 @@
+# IDE / AI assistant plans
+.codebuddy/
+
+# Docker build artifacts
+*.log
+*.tar
+
+# OS files
+Thumbs.db
+.DS_Store
