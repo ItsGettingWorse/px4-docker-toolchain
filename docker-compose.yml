@@ -7,11 +7,10 @@ services:
     # ---- 方案二：直接使用已构建好的镜像（日常使用，秒启动零下载）----
     # 构建成功后，注释掉上面的 build: 段，取消下面 image: 的注释即可
     image: px4-toolchain:v1.14.0
-    # image: px4-dev:ubuntu22.04
     container_name: px4-dev
     stdin_open: true
     tty: true
     shm_size: '4g'
     volumes:
-      - ../Px4:/root/PX4-Autopilot
+      - ../Px4_Test:/root/PX4-Autopilot
     working_dir: /root/PX4-Autopilot

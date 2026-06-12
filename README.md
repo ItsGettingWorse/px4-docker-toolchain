@@ -4,8 +4,6 @@
 
 > 📄 **进阶阅读**：
 > - [技术路线 A：主机仓库 + Docker 编译](docs/route-a-host-repo-docker-build.md)（当前方案，适合日常开发）
-> - [技术路线 B：全 Docker 环境](docs/route-b-full-docker.md)（仓库也在镜像内，适合 CI/CD）
-
 ---
 
 ## 一、你需要什么

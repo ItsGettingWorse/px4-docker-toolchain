@@ -22,8 +22,18 @@ switch ($Action) {
         Write-Host "========================================" -ForegroundColor Cyan
         Write-Host "  Step 2: Tag image for reuse" -ForegroundColor Cyan
         Write-Host "========================================" -ForegroundColor Cyan
-        docker tag px4-dev:ubuntu22.04 px4-toolchain:v1.14.0
-        Write-Host "Image tagged as px4-toolchain:v1.14.0" -ForegroundColor Green
+        # compose 命名规则：项目名_服务名 或 目录名-服务名
+        $imageId = (docker images --format "{{.ID}}" --filter "reference=dockerpx4-px4-dev" 2>&1).Trim()
+        if (-not $imageId) {
+            $imageId = (docker compose images -q px4-dev 2>&1).Trim()
+        }
+        if ($imageId -and $imageId -notmatch "Error|Usage") {
+            docker tag $imageId px4-toolchain:v1.14.0
+            Write-Host "Image tagged as px4-toolchain:v1.14.0" -ForegroundColor Green
+        } else {
+            Write-Host "ERROR: Could not find built image. Check 'docker images'" -ForegroundColor Red
+            exit 1
+        }
 
         Write-Host ""
         Write-Host "========================================" -ForegroundColor Cyan
